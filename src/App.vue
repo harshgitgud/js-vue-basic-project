@@ -1,55 +1,104 @@
-<script setup>
-import { ref, computed, watch } from 'vue'
-
-// 1. Add a ref array of at least 5 items
-const products = ref([
-  { id: 1, name: 'Wireless Mouse', price: 29.99 },
-  { id: 2, name: 'Mechanical Keyboard', price: 89.99 },
-  { id: 3, name: 'Gaming Monitor', price: 249.99 },
-  { id: 4, name: 'USB-C Cable', price: 12.99 },
-  { id: 5, name: 'Noise Cancelling Headphones', price: 199.99 }
-])
-
-// 2. Add a search input text bound with v-model
-const searchQuery = ref('')
-
-// 3. Use computed() to create a filtered version of the list based on search text
-const filteredProducts = computed(() => {
-  return products.value.filter(product => 
-    product.name.toLowerCase().includes(searchQuery.value.toLowerCase())
-  )
-})
-
-// 5. Add a watch() on the search input that logs to the console
-watch(searchQuery, (newValue, oldValue) => {
-  console.log(`Search query changed from "${oldValue}" to "${newValue}"`)
-})
-</script>
-
 <template>
-  <div class="container">
-    <h2>Build Task: Search & Filter List</h2>
 
-    <!-- 2. Search input bound with v-model -->
-    <div class="search-box">
-      <input 
-        v-model="searchQuery" 
-        type="text" 
-        placeholder="Search products..." 
-      />
-    </div>
+<div>
 
-    <!-- 4. Render the filtered list with v-for + :key -->
-    <ul v-if="filteredProducts.length > 0">
-      <li v-for="product in filteredProducts" :key="product.id">
-        <strong>{{ product.name }}</strong> - ${{ product.price }}
-      </li>
-    </ul>
+<h1>Student Directory</h1>
 
-    <!-- 6. Stretch goal: show "No results found" using v-if -->
-    <p v-else class="no-results">
-      No results found for "{{ searchQuery }}"
-    </p>
-  </div>
+<button @click="toggleRole">
+
+Viewing as {{loggedInRole}}
+
+</button>
+
+<Dashboard
+
+:students="students"
+
+:role="loggedInRole"
+
+@add-student="addStudent"
+
+@remove-student="removeStudent"
+
+/>
+
+</div>
+
 </template>
 
+<script setup>
+
+import { ref } from 'vue'
+import Dashboard from './components/Dashboard.vue'
+
+const students=ref([
+
+{id:1,name:"Aditi Rao",email:"aditi@gmail.com",grade:"A"},
+{id:2,name:"Rohan Mehta",email:"rohan@gmail.com",grade:"B+"},
+{id:3,name:"Sara Iyer",email:"sara@gmail.com",grade:"A-"},
+{id:4,name:"Kabir Shah",email:"kabir@gmail.com",grade:"B"},
+{id:5,name:"Neha Kapoor",email:"neha@gmail.com",grade:"A"}
+
+])
+
+const loggedInRole=ref("Admin")
+
+function toggleRole(){
+
+loggedInRole.value=
+loggedInRole.value==="Admin"
+?
+"Student"
+:
+"Admin"
+
+}
+
+function addStudent(student){
+
+students.value.push({
+
+id:Date.now(),
+
+...student
+
+})
+
+}
+
+function removeStudent(id){
+
+students.value=students.value.filter(s=>s.id!==id)
+
+}
+
+</script>
+<style scoped>
+
+button{
+
+background:linear-gradient(90deg,#7c3aed,#2563eb);
+
+padding:14px 30px;
+
+border-radius:50px;
+
+color:white;
+
+font-size:16px;
+
+font-weight:bold;
+
+box-shadow:0 10px 25px rgba(99,102,241,.35);
+
+margin-bottom:30px;
+
+}
+
+button:hover{
+
+box-shadow:0 20px 35px rgba(99,102,241,.55);
+
+}
+
+</style>
